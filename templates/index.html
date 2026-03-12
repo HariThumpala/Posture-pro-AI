@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Fitness Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <nav class="p-6 flex justify-between items-center bg-gray-800 shadow-lg">
+        <h1 class="text-2xl font-bold text-blue-500">Posturepro AI.</h1>
+        <div>
+            <a href="/login" class="px-4 py-2 hover:text-blue-400">Login</a>
+            <a href="/signup" class="ml-4 px-6 py-2 bg-blue-600 rounded-full hover:bg-blue-700 transition">Sign Up</a>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto mt-20 px-6 text-center">
+        <h2 class="text-5xl font-extrabold mb-6">Master Your Form with <span class="text-blue-500">AI</span></h2>
+        <p class="text-gray-400 text-xl mb-10">Real-time pose estimation and feedback for your workouts.</p>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition cursor-pointer" onclick="window.location.href='/live_page'">
+                <div class="text-4xl mb-4">🎥</div>
+                <h3 class="text-2xl font-bold mb-2">Live Tracking</h3>
+                <p class="text-gray-400">Open your webcam for real-time exercise correction.</p>
+                <div class="mt-6 text-blue-400 font-semibold inline-block">Start Camera →</div>
+            </div>
+
+            <form action="/video_page" method="POST" enctype="multipart/form-data" id="videoForm" class="hidden">
+                <input type="file" id="videoInput" name="video" accept="video/mp4" onchange="document.getElementById('videoForm').submit()">
+            </form>
+            <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition cursor-pointer" onclick="document.getElementById('videoInput').click()">
+                <div class="text-4xl mb-4">📤</div>
+                <h3 class="text-2xl font-bold mb-2">Analyze Video</h3>
+                <p class="text-gray-400">Upload a workout video to get a detailed posture breakdown.</p>
+                <div class="mt-6 text-blue-400 font-semibold inline-block">Upload MP4 →</div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
